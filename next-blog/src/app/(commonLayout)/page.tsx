@@ -1,27 +1,27 @@
-import { Button } from "@/components/ui/button";
-import { authClient } from "@/lib/auth-client";
-import { cookies } from "next/headers";
-// import { Home } from "lucide-react";
-import Image from "next/image";
+// src/app/(commonLayout)/page.tsx
+import { Suspense } from "react";
+import { userService } from "@/services/user.service";
 
-export default async function Home() {
-  const cookieStore = await cookies();
-  console.log("cookieStore", cookieStore);
+async function SessionSection() {
+  const { data, error } = await userService.getSession();
 
-  const res = await fetch("http://localhost:5000/api/auth/get-session", {
-    headers: { Cookie: cookieStore.toString() },
-    cache: "no-store",
-  });
-  const session = await res.json();
-  console.log(session);
+  if (error || !data) {
+    return <p>You are not logged in.</p>;
+  }
 
+  return <p>Welcome, {data.user?.name}</p>;
+}
+
+export default function Home() {
   return (
-    <div className="">
-      <div className="h-screen flex flex-col items-center justify-center px-5">
-        <p className="">Home page</p>
+    <main>
+      {/* Static shell: prerendered instantly */}
+      <h1>Home</h1>
 
-        {/* <Button>Click me</Button> */}
-      </div>
-    </div>
+      {/* Dynamic part: streamed in at request time */}
+      <Suspense fallback={<p>Loading...</p>}>
+        <SessionSection />
+      </Suspense>
+    </main>
   );
 }
