@@ -1,4 +1,7 @@
+import { env } from "@/env";
 import { cookies } from "next/headers";
+
+const AUTH_URL = env.AUTH_URL; // Access the AUTH_URL from the env object
 
 export const userService = {
   getSession: async function () {
@@ -6,7 +9,7 @@ export const userService = {
       const cookieStore = await cookies();
       // console.log("cookieStore", cookieStore);
 
-      const res = await fetch("http://localhost:5000/api/auth/get-session", {
+      const res = await fetch(`${AUTH_URL}/get-session`, {
         headers: { Cookie: cookieStore.toString() },
         cache: "no-store",
       });

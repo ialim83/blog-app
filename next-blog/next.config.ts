@@ -1,3 +1,4 @@
+import "./src/env"; // Load environment variables from .env file
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
