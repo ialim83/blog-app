@@ -1,27 +1,19 @@
-// src/app/(commonLayout)/page.tsx
-import { Suspense } from "react";
-import { userService } from "@/services/user.service";
+// page.tsx
+export const instant = false;
+import BlogCard from "@/components/modules/homepage/BlogCard";
+// import { Suspense } from "react";
+import { blogService } from "@/services/blog.service";
+import { BlogPost } from "@/types/blog.type";
 
-async function SessionSection() {
-  const { data, error } = await userService.getSession();
-
-  if (error || !data) {
-    return <p>You are not logged in.</p>;
-  }
-
-  return <p>Welcome, {data.user?.name}</p>;
-}
-
-export default function Home() {
+export default async function Home() {
+  const { data } = await blogService.getBlogPosts();
+  console.log(data);
   return (
-    <main>
-      {/* Static shell: prerendered instantly */}
+    <div>
       <h1>Home</h1>
-
-      {/* Dynamic part: streamed in at request time */}
-      <Suspense fallback={<p>Loading...</p>}>
-        <SessionSection />
-      </Suspense>
-    </main>
+      {data?.data?.map((post: BlogPost) => (
+        <BlogCard key={post.id} post={post} />
+      ))}
+    </div>
   );
 }
