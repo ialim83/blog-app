@@ -5,14 +5,18 @@ const API_URL = env.API_URL;
 export const blogService = {
   getBlogPosts: async function () {
     try {
-        const cookieStore = await cookies();
+      const cookieStore = await cookies();
       const res = await fetch(`${API_URL}/posts/my-posts`, {
+        next: { revalidate: 60 }, // Revalidate every 60 seconds
         headers: {
           cookie: cookieStore.toString(),
         },
       });
       if (!res.ok) {
-        return {data: null, error: `Failed to fetch blog posts: ${res.status}`};
+        return {
+          data: null,
+          error: `Failed to fetch blog posts: ${res.status}`,
+        };
       }
       const data = await res.json();
 
