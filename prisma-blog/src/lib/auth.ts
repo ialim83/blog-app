@@ -25,7 +25,9 @@ export const auth = betterAuth({
   database: prismaAdapter(prisma, {
     provider: "postgresql", // or "mysql", "sqlite", ...etc
   }),
-  trustedOrigins: [process.env.APP_URL!],
+
+  baseURL: process.env.BETTER_AUTH_URL, // e.g. http://localhost:5000
+  trustedOrigins: ["http://localhost:4000", process.env.APP_URL!],
   user: {
     additionalFields: {
       role: {
