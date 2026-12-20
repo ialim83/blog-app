@@ -46,15 +46,13 @@ export const blogService = {
       // 3 ways to fetch data from API
       // 1. const res = await fetch(url.toString(), config);
       // 2. const res = await fetch(url.toString(), {cache: "no-store"});
-      const res = await fetch(url.toString(),  
-      {
+      const res = await fetch(url.toString(), {
         ...config,
         // next: { revalidate: 10 }, // Revalidate every 60 seconds
         headers: {
           cookie: cookieStore.toString(),
         },
-      }
-    );
+      });
 
       if (!res.ok) {
         return {
@@ -68,6 +66,17 @@ export const blogService = {
     } catch (error) {
       // console.error("Error fetching blog posts:", error);
       return { data: null, error: { message: "Failed to fetch blog posts" } };
+    }
+    
+  },
+  getBlogById: async function (id: string) {
+    try {
+      const res = await fetch(`${API_URL}/posts/${id}`);
+      const data = await res.json();
+
+      return { data: data, error: null };
+    } catch (error) {
+      return { data: null, error: { message: "Failed to fetch blog post" } };
     }
   },
 };

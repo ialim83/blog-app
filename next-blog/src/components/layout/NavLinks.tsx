@@ -18,7 +18,7 @@ import { ModeToggle } from "./ModeToggle";
 const primaryLinks = [
   { href: "/", label: "Home", icon: Home },
   { href: "/about", label: "About", icon: BookOpen },
-  { href: "/blog", label: "Blog", icon: Newspaper },
+  { href: "/blogs", label: "Blogs", icon: Newspaper },
   { href: "/contact", label: "Contact", icon: Mail },
   { href: "/dashboard", label: "Dashboard", icon: UserPlus },
 ];
