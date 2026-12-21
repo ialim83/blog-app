@@ -1,5 +1,5 @@
 // import { useParams } from "next/dist/client/components/navigation";    //This for client component
-
+export const instant = false
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { blogService } from "@/services/blog.service";

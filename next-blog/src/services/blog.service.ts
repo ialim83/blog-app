@@ -71,9 +71,15 @@ export const blogService = {
   },
    getBlogById: async function (id: string) {
     try {
-      const res = await fetch(`${API_URL}/posts/${id}`);
+      const cookieStore = await cookies();
+      const res = await fetch(`${API_URL}/posts/${id}`,{
+        headers: {
+          cookie: cookieStore.toString(),
+        },
+      });
 
       const data = await res.json();
+      // console.log("data", data);
 
       return { data: data, error: null };
     } catch (err) {
