@@ -128,12 +128,12 @@ const getAllPosts = async ({
   };
 };
 
-const getPostByPostId = async (PostId: string) => {
+const getPostByPostId = async (id: string) => {
   // console.log("id");
   return await prisma.$transaction(async (tx) => {
     await tx.post.update({
       where: {
-        id: PostId,
+        id: id,
       },
       data: {
         views: {
@@ -143,7 +143,7 @@ const getPostByPostId = async (PostId: string) => {
     });
     const post = await tx.post.findUnique({
       where: {
-        id: PostId,
+        id: id,
       },
       include: {
         _count: {
@@ -223,7 +223,7 @@ const getMyPosts = async (authorId: string) => {
 
 // user can update only his own post without isFeatured field, admin can update any post and every field including isFeatured
 const updatePost = async (
-  postId: string,
+  id: string,
   data: Partial<Post>,
   authorId: string,
   isAdmin: boolean,
@@ -232,7 +232,7 @@ const updatePost = async (
 
   const postData = await prisma.post.findUniqueOrThrow({
     where: {
-      id: postId,
+      id: id,
     },
     select: {
       id: true,
@@ -258,7 +258,7 @@ const updatePost = async (
 
 // user can delete only his own post without isFeatured field, admin can delete any post
 const deletePost = async (
-  postId: string,
+  id: string,
   authorId: string,
   isAdmin: boolean,
 ) => {
@@ -266,7 +266,7 @@ const deletePost = async (
 
   const postData = await prisma.post.findUniqueOrThrow({
     where: {
-      id: postId,
+      id: id,
     },
     select: {
       id: true,

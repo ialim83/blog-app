@@ -69,14 +69,15 @@ export const blogService = {
     }
     
   },
-  getBlogById: async function (id: string) {
+   getBlogById: async function (id: string) {
     try {
       const res = await fetch(`${API_URL}/posts/${id}`);
+
       const data = await res.json();
 
       return { data: data, error: null };
-    } catch (error) {
-      return { data: null, error: { message: "Failed to fetch blog post" } };
+    } catch (err) {
+      return { data: null, error: { message: "Something Went Wrong" } };
     }
   },
 };

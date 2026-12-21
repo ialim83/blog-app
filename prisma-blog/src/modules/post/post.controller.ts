@@ -81,11 +81,11 @@ const getAllPost = async (req: Request, res: Response) => {
 
 const getPostByPostId = async (req: Request, res: Response) => {
   try {
-    const { postId } = req.params;
-    if (!postId || Array.isArray(postId)) {
+    const { id } = req.params;
+    if (!id || Array.isArray(id)) {
       throw new Error("Post ID is required")
     }
-    const post = await PostService.getPostByPostId(postId);
+    const post = await PostService.getPostByPostId(id);
     res.status(200).json(post);
   } catch (error) {
     res.status(400).json({
@@ -120,11 +120,11 @@ const updatePosts = async (req: Request, res: Response, next: NextFunction) => {
     if (!user) {
       throw new Error("User not found");
     }
-    const { postId } = req.params;
+    const { id } = req.params;
     const isAdmin = user.role === UserRole.ADMIN;
     // console.log(user);
     
-    const updatedPost = await PostService.updatePost(postId as string, req.body, user.id as string, isAdmin);
+    const updatedPost = await PostService.updatePost(id as string, req.body, user.id as string, isAdmin);
 
     res.status(200).json(updatedPost);
 
@@ -145,11 +145,11 @@ const deletePost = async (req: Request, res: Response) => {
     if (!user) {
       throw new Error("User not found");
     }
-    const { postId } = req.params;
+    const { id } = req.params;
     const isAdmin = user.role === UserRole.ADMIN;
     // console.log(user);
     
-    const deletedPost = await PostService.deletePost(postId as string, user.id as string, isAdmin);
+    const deletedPost = await PostService.deletePost(id as string, user.id as string, isAdmin);
 
     res.status(200).json({result: "Post deleted successfully", data: deletedPost});
 
