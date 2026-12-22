@@ -1,10 +1,23 @@
 // import { useParams } from "next/dist/client/components/navigation";    //This for client component
-export const instant = false
+// export const instant = false
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
+import { Suspense } from "react";
+import { notFound } from "next/navigation";
 import { blogService } from "@/services/blog.service";
 
-export default async function BlogPage({
+
+export default function BlogPage({ params }: { params: Promise<{ id: string }> }) {
+  return (
+    <Suspense fallback={<BlogSkeleton />}>
+      <BlogContent params={params} />
+    </Suspense>
+  );
+}
+
+
+
+async function BlogContent({
   params,
 }: {
   params: Promise<{ id: string }>;
@@ -77,4 +90,7 @@ export default async function BlogPage({
       </footer>
     </article>
   );
+}
+function BlogSkeleton() {
+  return <div className="animate-pulse h-64" />;
 }

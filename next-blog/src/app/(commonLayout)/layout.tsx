@@ -6,7 +6,10 @@ export default function CommonLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <div>
-    <NavLinks/>
-    {children}</div>;
+  return (
+    <div>
+      <NavLinks />
+      {children}
+    </div>
+  );
 }

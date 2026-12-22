@@ -1,6 +1,5 @@
 "use client";
-
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -31,6 +30,14 @@ const accountLinks = [
 const allLinks = [...primaryLinks, ...accountLinks];
 
 export function NavLinks() {
+  return (
+    <Suspense fallback={<header className="sticky top-0 z-50 `h-[104px]` w-full" />}>
+      <NavLinksContent />
+    </Suspense>
+  );
+}
+
+ function NavLinksContent() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -56,7 +63,7 @@ export function NavLinks() {
   };
 
   return (
-    <header className="relative z-50 w-full">
+    <header className="sticky top-0 z-50 w-full bg-background/80 py-3 backdrop-blur">
       <div className="flex w-full items-center justify-center gap-3">
         <nav
           aria-label="Main navigation"
